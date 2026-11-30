@@ -45,7 +45,7 @@ natsort==8.4.0  # via mkdocs-awesome-nav
 packaging==26.4  # via mkdocs
 paginate==0.5.7  # via mkdocs-material
 pathspec==1.1.1  # via mkdocs
-platformdirs==4.14.8  # via mkdocs-get-deps
+platformdirs==4.14.9  # via mkdocs-get-deps
 pydantic==2.14.4  # via mkdocs-awesome-nav
 pydantic_core==2.50.5  # via pydantic
 Pygments==2.21.0  # via mkdocs-material -- code highlighting in built pages
