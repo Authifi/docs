@@ -27,10 +27,10 @@ botocore==1.43.127  # via boto3, s3transfer
 certifi==2026.11.20  # via httpcore, httpx -- TLS trust store
 cffi==2.1.1  # via cryptography
 click==8.5.1  # via uvicorn
-cryptography==50.0.2  # via authlib -- JWS/JWT verification
+cryptography==51.0.1  # via authlib -- JWS/JWT verification
 h11==0.16.0  # via httpcore, uvicorn -- HTTP/1.1 parsing
 httpcore==1.0.9  # via httpx -- connection pooling and TLS handshake
-idna==3.20  # via anyio, httpx -- hostname parsing
+idna==3.21  # via anyio, httpx -- hostname parsing
 jmespath==1.1.0  # via boto3, botocore
 pycparser==3.12  # via cffi
 python-dateutil==2.9.0.post0  # via botocore

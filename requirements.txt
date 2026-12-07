@@ -34,7 +34,7 @@ charset-normalizer==3.5.3  # via requests
 click==8.5.1  # via mkdocs
 colorama==0.4.6  # via mkdocs-material
 ghp-import==2.1.0  # via mkdocs
-idna==3.20  # via requests
+idna==3.21  # via requests
 Jinja2==3.1.6  # via mkdocs, mkdocs-material -- renders the overridden header
 Markdown==3.11.4  # via mkdocs, mkdocs-material, pymdown-extensions
 MarkupSafe==3.0.4  # via mkdocs, jinja2
@@ -45,7 +45,7 @@ natsort==8.4.0  # via mkdocs-awesome-nav
 packaging==26.4  # via mkdocs
 paginate==0.5.7  # via mkdocs-material
 pathspec==1.1.1  # via mkdocs
-platformdirs==4.14.8  # via mkdocs-get-deps
+platformdirs==4.14.9  # via mkdocs-get-deps
 pydantic==2.14.4  # via mkdocs-awesome-nav
 pydantic_core==2.50.5  # via pydantic
 Pygments==2.21.0  # via mkdocs-material -- code highlighting in built pages
@@ -59,4 +59,4 @@ typing-inspection==0.4.5  # via pydantic
 typing_extensions==4.16.0  # via pydantic, pydantic-core, typing-inspection
 urllib3==2.8.0  # via requests
 watchdog==7.1.1  # via mkdocs
-wcmatch==12.0.4  # via mkdocs-awesome-nav
+wcmatch==13.0  # via mkdocs-awesome-nav
