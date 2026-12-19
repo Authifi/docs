@@ -35,12 +35,17 @@ Records appear in this kind order:
 5. `group`
 6. `resourceServer`
 7. `umrsRole`
-8. `client`
-9. `requestableAccess`
-10. `loginPage`
-11. `errorPage`
-12. `allowedOrigin`
-13. `contact`
+8. `emailTemplate`
+9. `htmlTemplate`
+10. `visaIssuer`
+11. `client`
+12. `requestableAccess`
+13. `loginPage`
+14. `errorPage`
+15. `allowedOrigin`
+16. `contact`
+
+`emailTemplate` carries tenant-owned templates that are not system templates. `htmlTemplate` carries tenant-owned published bodies that are not system templates, including landing pages (`type` `landingPage`). Preview applies the same HTML content check as a save. Within the HTML section, preview and apply process Handlebars partials before templates that include them, even if the partial appears later in the file. A tenant has one landing page, so that record updates the destination landing page even when the names differ. `visaIssuer` carries external issuers (`issuerUrl`, `name`, `jwksUri`, `enabled`). System templates, global HTML templates, and internal visa issuers stay on the destination. A reference to one of those kinds still resolves there when the file has no record for that key, so an export from before these kinds existed still imports. Imported HTML is not an approved template, and a visa issuer record is always stored as external.
 
 A reference names another record by that same key form. It may point only at an earlier kind, except for deferred references, which are resolved after the whole file is read. The tenant's `default` namespace is never written as a record and must not appear in a key (`TT_RESERVED_KEY`).
 
@@ -59,31 +64,33 @@ A system-scoped reference is resolved by name only when the header `source.serve
 
 Every issue has a stable `code`, a `severity` (`error` or `warning`), and, when known, `line`, `kind`, `key`, and a JSON `pointer` into the record's `data`. Do not match on `message`. Existing codes are not renamed.
 
-| Code                         | Meaning                                                                                                    |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `TT_JSON`                    | A line is not valid JSON.                                                                                  |
-| `TT_HEADER`                  | The header is missing, malformed, or has an unsupported version.                                           |
-| `TT_ENVELOPE`                | A line is missing `kind`, `key`, or `data`, or has the wrong types.                                        |
-| `TT_UNKNOWN_KIND`            | `kind` is not a transfer kind.                                                                             |
-| `TT_KEY_MISMATCH`            | `key` does not match the key fields in `data`.                                                             |
-| `TT_ORDER`                   | A record appears after a record of a later kind.                                                           |
-| `TT_DUP_KEY`                 | The same key appears twice.                                                                                |
-| `TT_RESERVED_KEY`            | A key uses the implicit `default` namespace, or a resource server identifier the destination reserves.     |
-| `TT_AFTER_END`               | A line follows the end marker.                                                                             |
-| `TT_TRUNCATED`               | The end marker is missing.                                                                                 |
-| `TT_LINE_TOO_LONG`           | A line exceeds the reader's limit.                                                                         |
-| `TT_TRANSFER_TOO_LARGE`      | The transfer exceeds the reader's limit.                                                                   |
-| `TT_SCHEMA`                  | Record data fails that kind's schema.                                                                      |
-| `TT_REF_SHAPE`               | A reference has the wrong shape for its target.                                                            |
-| `TT_MISSING_REF`             | A required reference, or any reference in strict mode, resolves nowhere.                                   |
-| `TT_LINK_DROPPED`            | An optional reference resolves nowhere and will be dropped on import.                                      |
-| `TT_SECRET_REF`              | A `$secret` reference is malformed.                                                                        |
-| `TT_NAME_CONFLICT`           | A name matches a destination entity except for case or trailing spaces. Imports match keys exactly.        |
-| `TT_PRIVILEGED_LINK`         | A group links a privileged role, or a role holds a privileged permission, without being privileged itself. |
-| `TT_CONFLICT`                | A row changed after the import, so undo skipped it.                                                        |
-| `TT_SECRET_PLACEHOLDER`      | A record's secret fields are not carried by the import; set them after the import.                         |
-| `TT_CLIENT_SECRET_GENERATED` | A new confidential client received a generated secret that must be rotated before use.                     |
-| `TT_NON_REVERSIBLE`          | An effect of the import cannot be reverted by undo.                                                        |
+| Code                         | Meaning                                                                                                                                                          |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `TT_JSON`                    | A line is not valid JSON.                                                                                                                                        |
+| `TT_HEADER`                  | The header is missing, malformed, or has an unsupported version.                                                                                                 |
+| `TT_ENVELOPE`                | A line is missing `kind`, `key`, or `data`, or has the wrong types.                                                                                              |
+| `TT_UNKNOWN_KIND`            | `kind` is not a transfer kind.                                                                                                                                   |
+| `TT_KEY_MISMATCH`            | `key` does not match the key fields in `data`.                                                                                                                   |
+| `TT_ORDER`                   | A record appears after a record of a later kind.                                                                                                                 |
+| `TT_DUP_KEY`                 | The same key appears twice.                                                                                                                                      |
+| `TT_RESERVED_KEY`            | A key uses the implicit `default` namespace, or a resource server identifier the destination reserves.                                                           |
+| `TT_AFTER_END`               | A line follows the end marker.                                                                                                                                   |
+| `TT_TRUNCATED`               | The end marker is missing.                                                                                                                                       |
+| `TT_LINE_TOO_LONG`           | A line exceeds the reader's limit.                                                                                                                               |
+| `TT_TRANSFER_TOO_LARGE`      | The transfer exceeds the reader's limit.                                                                                                                         |
+| `TT_SCHEMA`                  | Record data fails that kind's schema.                                                                                                                            |
+| `TT_REF_SHAPE`               | A reference has the wrong shape for its target.                                                                                                                  |
+| `TT_MISSING_REF`             | A required reference, or any reference in strict mode, resolves nowhere.                                                                                         |
+| `TT_LINK_DROPPED`            | An optional reference resolves nowhere and will be dropped on import.                                                                                            |
+| `TT_SECRET_REF`              | A `$secret` reference is malformed.                                                                                                                              |
+| `TT_INVALID_DATA`            | A record's data is invalid for import (for example bad image data or data nested too deeply), but the record can be left out. See Continue past invalid records. |
+| `TT_TOO_MANY_ERRORS`         | More than 50 records are invalid, so the import cannot continue past them.                                                                                       |
+| `TT_NAME_CONFLICT`           | A name matches a destination entity except for case or trailing spaces. Imports match keys exactly.                                                              |
+| `TT_PRIVILEGED_LINK`         | A group links a privileged role, or a role holds a privileged permission, without being privileged itself.                                                       |
+| `TT_CONFLICT`                | A row changed after the import, so undo skipped it.                                                                                                              |
+| `TT_SECRET_PLACEHOLDER`      | A record's secret fields are not carried by the import; set them after the import.                                                                               |
+| `TT_CLIENT_SECRET_GENERATED` | A new confidential client received a generated secret that must be rotated before use.                                                                           |
+| `TT_NON_REVERSIBLE`          | An effect of the import cannot be reverted by undo.                                                                                                              |
 
 Offline `check` validates the file against itself. Whether the destination database accepts the records is decided by the server dry run.
 
