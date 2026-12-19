@@ -8,7 +8,7 @@ title: API access-token claims scripts
 
 An API custom-claims script runs when Auth issues an access token for that API and a tenant user exists. Returned fields are merged into the token.
 
-To add the user's Resource Scoped grants without a script, set `includeRsRolesInAccessToken` on the API. Auth then adds `org.authifi.rs.roles` (resource ID to sorted role names) to user access tokens. A script cannot set or overwrite that claim.
+To add Resource Scoped grants without a script, set `includeRsRolesInAccessToken` on the API. Auth then adds `org.authifi.rs.roles` (resource ID to sorted role names) and `org.authifi.rs.permissions` (resource ID to sorted linked RBAC permission names; a resource with none is omitted) to user and client-credentials access tokens. The custom script runs only for user tokens, and it cannot set or overwrite those claims.
 
 ## Function contract
 
@@ -28,6 +28,7 @@ The following fields are always ignored:
 - `org.labshare.nhe.delegation_verified`
 - `org.labshare.nhe.delegation_issuance_pending`
 - `org.authifi.rs.roles`
+- `org.authifi.rs.permissions`
 
 For NHE delegation tokens, `scope` and `aud` are also ignored.
 
