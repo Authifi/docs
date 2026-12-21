@@ -57,4 +57,6 @@ Authifi is FedRAMP High authorized as a supporting service in the [Palantir Fede
 
 ## Support
 
-For questions or issues, contact your Authifi administrator or support team.
+For a question about how your organization uses Authifi, contact your Authifi administrator.
+
+For help with the Authifi service, email <auth.support@labshare.org>.
