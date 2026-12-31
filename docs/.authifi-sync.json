@@ -39,8 +39,20 @@
       "source": "docs/auth-feature-list.html"
     },
     {
+      "dest": "guides/agent-connections-admin.md",
+      "source": "packages/auth/docs/agent-connections-admin-guide.md"
+    },
+    {
+      "dest": "guides/agent-connections.md",
+      "source": "packages/auth/docs/agent-connections-user-guide.md"
+    },
+    {
       "dest": "guides/client-credentials-dpop.md",
       "source": "packages/auth/docs/oidc/client-credentials-dpop.md"
+    },
+    {
+      "dest": "guides/client-public-keys.md",
+      "source": "packages/auth/docs/oidc/client-public-keys.md"
     },
     {
       "dest": "guides/login-initiation.md",
@@ -49,6 +61,10 @@
     {
       "dest": "guides/oidc-request-scopes.md",
       "source": "packages/auth/docs/oidc/request-scopes.md"
+    },
+    {
+      "dest": "guides/quickjs-scripts/authorization-hook.md",
+      "source": "packages/ng-auth/src/assets/docs/quickjs-scripts/authorization-hook.md"
     },
     {
       "dest": "guides/quickjs-scripts/authorization.md",
